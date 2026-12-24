@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emmanuel & Trinity — Gift List</title>
+  <style>
+    :root {
+      --ink: #1f2924;
+      --muted: #68736d;
+      --cream: #f7f4ed;
+      --white: #ffffff;
+      --sage: #9aaa91;
+      --green: #315846;
+      --line: #e5e4dc;
+      --gold: #c7a86a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 15% 8%, rgba(199, 168, 106, .12), transparent 22rem),
+        linear-gradient(135deg, #fbfaf6, var(--cream));
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 80px;
+    }
+
+    .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--green);
+      text-decoration: none;
+      font: 600 14px/1.2 Arial, sans-serif;
+      letter-spacing: .04em;
+      margin-bottom: 52px;
+    }
+
+    .back:hover { text-decoration: underline; }
+
+    .hero {
+      max-width: 760px;
+      margin-bottom: 64px;
+    }
+
+    .eyebrow,
+    .section-kicker {
+      color: var(--gold);
+      font: 700 12px/1.2 Arial, sans-serif;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0 24px;
+      font-size: clamp(48px, 8vw, 82px);
+      line-height: .96;
+      font-weight: 400;
+      letter-spacing: -.04em;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.7;
+    }
+
+    .shop-card {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      margin-bottom: 72px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .72);
+      box-shadow: 0 18px 50px rgba(49, 88, 70, .08);
+    }
+
+    .shop-copy {
+      padding: 42px;
+    }
+
+    .shop-copy h2,
+    .list-heading h2 {
+      margin: 8px 0 14px;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .shop-copy p {
+      max-width: 520px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0 0 28px;
+    }
+
+    .shop-details {
+      padding: 42px;
+      background: var(--green);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .shop-name {
+      margin: 0 0 22px;
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    .details-list {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 26px;
+      font: 15px/1.5 Arial, sans-serif;
+      color: rgba(255,255,255,.78);
+    }
+
+    .details-list strong {
+      display: inline-block;
+      min-width: 52px;
+      color: white;
+    }
+
+    .shop-details a,
+    .whatsapp {
+      color: white;
+      text-decoration: none;
+      font: 700 14px/1 Arial, sans-serif;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 999px;
+      padding: 14px 18px;
+      width: fit-content;
+      transition: .2s ease;
+    }
+
+    .shop-details a:hover,
+    .whatsapp:hover {
+      background: white;
+      color: var(--green);
+    }
+
+    .list-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 8px;
+    }
+
+    .list-heading p {
+      max-width: 380px;
+      margin: 0 0 4px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .gift-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gift-grid li {
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      align-items: center;
+      gap: 18px;
+      min-height: 130px;
+      padding: 24px 26px 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gift-grid li:nth-child(odd) {
+      border-right: 1px solid var(--line);
+    }
+
+    .gift-grid li:nth-child(even) {
+      padding-left: 26px;
+    }
+
+    .number {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #edf0e9;
+      color: var(--green);
+      font: 700 13px/1 Arial, sans-serif;
+    }
+
+    .gift-grid h3 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .gift-grid .description {
+      margin: 0;
+      color: var(--muted);
+      font: 13px/1.45 Arial, sans-serif;
+    }
+
+    .price {
+      white-space: nowrap;
+      color: var(--green);
+      font: 700 14px/1.2 Arial, sans-serif;
+    }
+
+    .closing {
+      text-align: center;
+      max-width: 620px;
+      margin: 64px auto 0;
+      padding: 32px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 28px, 1120px); padding-top: 20px; }
+      .back { margin-bottom: 38px; }
+      .hero { margin-bottom: 42px; }
+      .intro { font-size: 18px; }
+      .shop-card { grid-template-columns: 1fr; }
+      .shop-copy, .shop-details { padding: 28px; }
+      .gift-grid { grid-template-columns: 1fr; }
+      .gift-grid li,
+      .gift-grid li:nth-child(even) {
+        grid-template-columns: 48px 1fr auto;
+        padding: 20px 0;
+        border-right: 0;
+      }
+      .number { width: 48px; height: 48px; }
+      .list-heading { align-items: start; flex-direction: column; }
+    }
+
+    @media (max-width: 460px) {
+      h1 { font-size: 44px; }
+      .gift-grid li {
+        grid-template-columns: 42px 1fr;
+        align-items: start;
+      }
+      .number { width: 42px; height: 42px; }
+      .price { grid-column: 2; margin-top: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="index.html">← Back to the invitation</a>
+
+    <header class="hero">
+      <div class="eyebrow">Emmanuel &amp; Trinity</div>
+      <h1>Are you looking<br>to get us a gift?</h1>
+      <p class="intro">Your presence is the gift, truly. But so many of you have asked, so we have written down a few things we are still missing for our first home together.</p>
+    </header>
+
+    <section class="shop-card" aria-labelledby="shop-heading">
+      <div class="shop-copy">
+        <div class="section-kicker">We have saved you the trouble</div>
+        <h2 id="shop-heading">Shop with ease.</h2>
+        <p>To save you the running around, we have arranged with the shop below to keep these items aside. Mention our names, tell them which gift, and they will handle the rest.</p>
+      </div>
+      <div class="shop-details">
+        <h3 class="shop-name">Tecno Best Electronics Shop</h3>
+        <div class="details-list">
+          <span><strong>Where</strong> Commercial Avenue, Bamenda</span>
+          <span><strong>Call</strong> <a href="tel:+237659992777">+237 659 992 777</a></span>
+          <span><strong>Open</strong> Tue–Sat, 8am–6pm</span>
+        </div>
+        <a class="whatsapp" href="https://wa.me/237659992777?text=Hello%21%20I%20would%20like%20to%20buy%20a%20gift%20for%20Emmanuel%20%26%20Trinity%27s%20wedding." target="_blank" rel="noopener">Message on WhatsApp</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <div class="list-heading">
+        <div>
+          <div class="section-kicker">The list</div>
+          <h2 id="list-heading">A few gift ideas</h2>
+        </div>
+        <p>Nothing here is expected. Pick whatever feels right, or something else entirely.</p>
+      </div>
+
+      <ol class="gift-grid">
+        <li><span class="number">01</span><div><h3>52&quot; Plasma Android TV</h3><p class="description">The big one, for film nights</p></div><span class="price">335,000 CFA</span></li>
+        <li><span class="number">02</span><div><h3>Eurolux 60×60 Trendy Oven Cooker</h3><p class="description">For the kitchen we are building</p></div><span class="price">140,000 CFA</span></li>
+        <li><span class="number">03</span><div><h3>Customized wall clock</h3><p class="description">A wall clock with the couple’s picture</p></div><span class="price">15,000 CFA</span></li>
+        <li><span class="number">04</span><div><h3>4 × 3 Wooden Carpet</h3><p class="description">For the sitting room</p></div><span class="price">50,000 CFA</span></li>
+        <li><span class="number">05</span><div><h3>Bedsheets &amp; Duvet Set</h3><p class="description">A cosy finishing touch</p></div><span class="price">40,000 CFA</span></li>
+        <li><span class="number">06</span><div><h3>Sets of Cups &amp; Cutlery</h3><p class="description">For meals shared together</p></div><span class="price">35,000 CFA</span></li>
+        <li><span class="number">07</span><div><h3>25L Microwave</h3><p class="description">For quick everyday meals</p></div><span class="price">60,000 CFA</span></li>
+        <li><span class="number">08</span><div><h3>Family Set of Dishes</h3><p class="description">For the table we will gather around</p></div><span class="price">23,000 CFA</span></li>
+        <li><span class="number">09</span><div><h3>Air Fryer</h3><p class="description">Easy meals for two</p></div><span class="price">40,000 CFA</span></li>
+        <li><span class="number">10</span><div><h3>Coffee Maker</h3><p class="description">Essential for morning routines</p></div><span class="price">15,000 CFA</span></li>
+        <li><span class="number">11</span><div><h3>RD34 Refrigerator</h3><p class="description">For planning and preserving meals</p></div><span class="price">240,000 CFA</span></li>
+        <li><span class="number">12</span><div><h3>A Set of Pots</h3><p class="description">For the kitchen we are building</p></div><span class="price">50,000 CFA</span></li>
+        <li><span class="number">13</span><div><h3>Sound Bar 6000W, 5.1.4CH</h3><p class="description">For the sitting room</p></div><span class="price">150,000 CFA</span></li>
+        <li><span class="number">14</span><div><h3>Silver Line Blender</h3><p class="description">For fast food processing</p></div><span class="price">25,000 CFA</span></li>
+      </ol>
+    </section>
+
+    <p class="closing">Would you rather give something not on this list? Please do — it will mean just as much.</p>
+  </main>
+</body>
+</html>
